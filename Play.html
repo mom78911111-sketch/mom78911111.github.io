@@ -1,0 +1,484 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جحا والدينار</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap');* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Cairo', Tahoma, Arial, sans-serif;
+  background:
+    radial-gradient(circle at top right, rgba(255, 221, 87, .55), transparent 30%),
+    radial-gradient(circle at top left, rgba(56, 189, 248, .45), transparent 28%),
+    linear-gradient(135deg, #4f46e5 0%, #06b6d4 45%, #facc15 100%);
+  color: #172554;
+  min-height: 100vh;
+  font-size: 20px;
+}
+
+header {
+  text-align: center;
+  padding: 42px 15px 34px;
+  background: linear-gradient(120deg, #7c3aed, #2563eb, #06b6d4, #22c55e);
+  color: white;
+  box-shadow: 0 12px 35px rgba(0,0,0,.25);
+  border-bottom: 7px solid rgba(255,255,255,.35);
+}
+
+header h1 {
+  margin: 0;
+  font-size: clamp(42px, 7vw, 76px);
+  font-weight: 900;
+  letter-spacing: 1px;
+  text-shadow: 0 5px 15px rgba(0,0,0,.28);
+}
+
+header p {
+  margin: 12px 0 0;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 700;
+}
+
+.container {
+  width: min(1200px, 94%);
+  margin: 34px auto;
+}
+
+.card {
+  background: rgba(255,255,255,.94);
+  border-radius: 34px;
+  padding: 34px;
+  box-shadow: 0 18px 45px rgba(15,23,42,.22);
+  margin-bottom: 28px;
+  border: 3px solid rgba(255,255,255,.8);
+  backdrop-filter: blur(8px);
+}
+
+h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  margin: 0 0 18px;
+  color: #312e81;
+  font-weight: 900;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 22px;
+}
+
+.group-card {
+  padding: 24px;
+  border-radius: 28px;
+  background: linear-gradient(145deg, #ffffff, #dbeafe);
+  border: 4px solid #93c5fd;
+  transition: .25s;
+  box-shadow: 0 10px 24px rgba(37,99,235,.14);
+}
+
+.group-card:hover {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 16px 32px rgba(37,99,235,.26);
+  border-color: #2563eb;
+}
+
+label {
+  font-weight: 900;
+  display: block;
+  margin-bottom: 10px;
+  font-size: 22px;
+  color: #1e3a8a;
+}
+
+input {
+  width: 100%;
+  padding: 17px;
+  border: 3px solid #bfdbfe;
+  border-radius: 18px;
+  font-size: 21px;
+  margin-bottom: 13px;
+  font-family: inherit;
+  font-weight: 700;
+  outline: none;
+  background: #f8fafc;
+}
+
+input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 5px rgba(37,99,235,.15);
+  background: white;
+}
+
+button {
+  border: 0;
+  border-radius: 18px;
+  padding: 16px 26px;
+  font-weight: 900;
+  font-size: 22px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #2563eb, #06b6d4);
+  color: white;
+  transition: .2s;
+  font-family: inherit;
+  box-shadow: 0 8px 18px rgba(37,99,235,.28);
+}
+
+button:hover {
+  transform: scale(1.05);
+  filter: brightness(1.08);
+  box-shadow: 0 12px 26px rgba(37,99,235,.36);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.admin-btn { background: linear-gradient(135deg, #111827, #7c3aed); }
+.danger { background: linear-gradient(135deg, #dc2626, #f97316); }
+.success { background: linear-gradient(135deg, #16a34a, #22c55e); }
+.hidden { display: none !important; }
+
+.question {
+  padding: 26px;
+  border-radius: 28px;
+  margin: 22px 0;
+  background: linear-gradient(145deg, #ffffff, #ecfeff);
+  border: 3px solid #bae6fd;
+  box-shadow: 0 8px 22px rgba(14,165,233,.12);
+}
+
+.question h3 {
+  margin-top: 0;
+  font-size: clamp(24px, 3vw, 34px);
+  color: #0f172a;
+  line-height: 1.8;
+}
+
+.option {
+  display: block;
+  padding: 17px 20px;
+  margin: 13px 0;
+  border-radius: 20px;
+  background: #f1f5f9;
+  cursor: pointer;
+  border: 3px solid transparent;
+  font-size: 23px;
+  transition: .2s;
+}
+
+.option:hover {
+  background: #dbeafe;
+  border-color: #60a5fa;
+  transform: translateX(-4px);
+}
+
+.option input {
+  width: 22px;
+  height: 22px;
+  margin-left: 12px;
+  accent-color: #2563eb;
+}
+
+.top-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.progress-wrap {
+  margin: 16px 0;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+  height: 34px;
+  border: 2px solid #cbd5e1;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #2563eb, #06b6d4, #22c55e);
+  color: white;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 31px;
+  transition: width .35s;
+}
+
+.rank-box {
+  padding: 18px;
+  border-radius: 24px;
+  background: #f8fafc;
+  margin: 14px 0;
+  border: 3px solid #e5e7eb;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.winner {
+  background: linear-gradient(90deg, #22c55e, #fef08a, #bbf7d0, #22c55e);
+  background-size: 260% 100%;
+  animation: shine 1.2s linear infinite;
+  color: #064e3b;
+  font-weight: 900;
+  border: 4px solid #16a34a;
+  box-shadow: 0 0 28px rgba(34,197,94,.75);
+}
+
+@keyframes shine {
+  from { background-position: 260% 0; }
+  to { background-position: -260% 0; }
+}
+
+.score {
+  font-size: 26px;
+  font-weight: 900;
+  color: #166534;
+}
+
+.note {
+  color: #334155;
+  font-size: 22px;
+  font-weight: 700;
+  background: #fef3c7;
+  border: 2px solid #facc15;
+  padding: 14px 18px;
+  border-radius: 18px;
+}
+
+@media (max-width: 600px) {
+  .card { padding: 22px; border-radius: 24px; }
+  button, input, .option { font-size: 19px; }
+  .container { width: 96%; }
+}
+
+  </style>
+</head>
+<body>
+  <header>
+    <h1>جحا والدينار</h1>
+    <p>مسابقة تفاعلية بين 6 مجموعات</p>
+  </header>  <main class="container">
+    <section id="home" class="card">
+      <div class="top-row">
+        <h2>الواجهة الرئيسية</h2>
+        <button class="admin-btn" onclick="showAdminLogin()">حساب المسؤول</button>
+      </div>
+      <p class="note">كل مجموعة تكتب اسمها ثم تضغط زر الدخول لبدء حل الأسئلة.</p>
+      <div id="groups" class="grid"></div>
+    </section><section id="adminLogin" class="card hidden">
+  <h2>دخول المسؤول</h2>
+  <label>الرقم السري</label>
+  <input id="adminPassword" type="password" placeholder="أدخل الرقم السري" />
+  <button onclick="loginAdmin()">دخول</button>
+  <button class="danger" onclick="goHome()">رجوع</button>
+  <p id="adminError" style="color:#dc2626;font-weight:900;font-size:24px"></p>
+</section>
+
+<section id="quiz" class="card hidden">
+  <div class="top-row">
+    <h2 id="quizTitle"></h2>
+    <button class="danger" onclick="goHome()">خروج</button>
+  </div>
+  <div id="questions"></div>
+  <button class="success" onclick="submitQuiz()">إنهاء الحل</button>
+  <p id="quizMsg" class="score"></p>
+</section>
+
+<section id="adminPanel" class="card hidden">
+  <div class="top-row">
+    <h2>لوحة المسؤول: متابعة النتائج أثناء التسابق</h2>
+    <button class="danger" onclick="goHome()">خروج</button>
+  </div>
+  <div id="adminProgress"></div>
+  <h2>المراكز</h2>
+  <div id="ranking"></div>
+  <button onclick="resetCompetition()" class="danger">إعادة المسابقة</button>
+</section>
+
+  </main>  <script>
+    const questions = [
+      {
+        q: "ما الفكرة التي خطرت في بال جحا بعد أن وجد الدينار المزيف؟",
+        options: ["يخدع به أحد الباعة", "أن يرمي الدينار", "أن يخفي الدينار", "أن يحتفظ بالدينار"],
+        answer: 0
+      },
+      {
+        q: "أين حدثت أحداث القصة؟",
+        options: ["في حديقة المنزل", "في السوق", "في المسجد", "في البحر"],
+        answer: 1
+      },
+      {
+        q: "الشخصية الرئيسية في القصة هي",
+        options: ["جحا", "القاضي", "بائع الدقيق", "بائع البط"],
+        answer: 0
+      },
+      {
+        q: "في صباح أحد الأيام، خرج جحا ووجد ديناراً على الأرض. شعر بالسعادة أولاً ثم تغير شعوره إلى",
+        options: ["الحزن", "الفرح", "المرض", "الشوق"],
+        answer: 0
+      },
+      {
+        q: "أي من الآتي يعد مثالاً على الدرس الأخلاقي في قصة جحا؟",
+        options: ["الصدق والأمانة", "القوة والشجاعة", "الذكاء والمكر", "الصبر والمثابرة"],
+        answer: 0
+      }
+    ];
+
+    const STORAGE_KEY = "juhaGroups_fixed_v2";
+
+    function freshGroups() {
+      return Array.from({length: 6}, (_, i) => ({
+        id: i + 1,
+        name: "",
+        progress: 0,
+        score: 0,
+        finished: false,
+        finishTime: null
+      }));
+    }
+
+    let groups = JSON.parse(localStorage.getItem(STORAGE_KEY)) || freshGroups();
+    let currentGroupId = null;
+
+    function save() { localStorage.setItem(STORAGE_KEY, JSON.stringify(groups)); }
+
+    function renderGroups() {
+      const box = document.getElementById("groups");
+      box.innerHTML = "";
+      groups.forEach(g => {
+        box.innerHTML += `
+          <div class="group-card ${g.finished ? 'winner' : ''}">
+            <label>المجموعة ${g.id}</label>
+            <input id="name-${g.id}" value="${g.name}" placeholder="اكتب اسم المجموعة" ${g.finished ? 'disabled' : ''}/>
+            <button onclick="enterGroup(${g.id})" ${g.finished ? 'disabled' : ''}>الدخول</button>
+            <p>التقدم: ${g.progress}%</p>
+            ${g.finished ? `<p class="score">انتهت - الدرجة ${g.score}/${questions.length}</p>` : ''}
+          </div>`;
+      });
+    }
+
+    function enterGroup(id) {
+      const nameInput = document.getElementById(`name-${id}`);
+      const name = nameInput.value.trim();
+      if (!name) return alert("اكتب اسم المجموعة أولاً");
+      const group = groups.find(g => g.id === id);
+      group.name = name;
+      save();
+      currentGroupId = id;
+      document.getElementById("home").classList.add("hidden");
+      document.getElementById("quiz").classList.remove("hidden");
+      document.getElementById("quizTitle").textContent = `أسئلة ${name}`;
+      document.getElementById("quizMsg").textContent = "";
+      renderQuestions();
+    }
+
+    function renderQuestions() {
+      const box = document.getElementById("questions");
+      box.innerHTML = "";
+      questions.forEach((item, index) => {
+        box.innerHTML += `
+          <div class="question">
+            <h3>${index + 1}. ${item.q}</h3>
+            ${item.options.map((op, i) => `
+              <label class="option">
+                <input type="radio" name="q${index}" value="${i}" onchange="updateProgress()" /> ${op}
+              </label>
+            `).join("")}
+          </div>`;
+      });
+    }
+
+    function updateProgress() {
+      const answered = questions.filter((_, i) => document.querySelector(`input[name='q${i}']:checked`)).length;
+      const group = groups.find(g => g.id === currentGroupId);
+      group.progress = Math.round((answered / questions.length) * 100);
+      save();
+    }
+
+    function submitQuiz() {
+      let score = 0;
+      for (let i = 0; i < questions.length; i++) {
+        const selected = document.querySelector(`input[name='q${i}']:checked`);
+        if (!selected) return alert("يجب حل جميع الأسئلة قبل الإنهاء");
+        if (Number(selected.value) === questions[i].answer) score++;
+      }
+      const group = groups.find(g => g.id === currentGroupId);
+      group.score = score;
+      group.progress = 100;
+      group.finished = true;
+      group.finishTime = group.finishTime || Date.now();
+      save();
+      document.getElementById("quizMsg").textContent = `تم إنهاء الحل. الدرجة: ${score}/${questions.length}`;
+      setTimeout(goHome, 1200);
+    }
+
+    function showAdminLogin() {
+      document.getElementById("home").classList.add("hidden");
+      document.getElementById("adminLogin").classList.remove("hidden");
+      document.getElementById("adminError").textContent = "";
+    }
+
+    function loginAdmin() {
+      const pass = document.getElementById("adminPassword").value;
+      if (pass !== "123") {
+        document.getElementById("adminError").textContent = "الرقم السري غير صحيح";
+        return;
+      }
+      document.getElementById("adminLogin").classList.add("hidden");
+      document.getElementById("adminPanel").classList.remove("hidden");
+      renderAdmin();
+    }
+
+    function renderAdmin() {
+      const progressBox = document.getElementById("adminProgress");
+      progressBox.innerHTML = "";
+      groups.forEach(g => {
+        const title = g.name || `المجموعة ${g.id}`;
+        progressBox.innerHTML += `
+          <div class="rank-box ${g.finished ? 'winner' : ''}">
+            <strong>${title}</strong> - الدرجة: ${g.score}/${questions.length}
+            <div class="progress-wrap">
+              <div class="progress-bar" style="width:${g.progress}%">${g.progress}%</div>
+            </div>
+          </div>`;
+      });
+
+      const finished = groups.filter(g => g.finished).sort((a, b) => {
+        if (b.score !== a.score) return b.score - a.score;
+        return a.finishTime - b.finishTime;
+      });
+      const names = ["الأول", "الثاني", "الثالث", "الرابع", "الخامس", "السادس"];
+      document.getElementById("ranking").innerHTML = finished.length ? finished.map((g, i) => `
+        <div class="rank-box winner">المركز ${names[i]}: ${g.name || 'المجموعة ' + g.id} - الدرجة ${g.score}/${questions.length}</div>
+      `).join("") : "<p>لم تنته أي مجموعة بعد.</p>";
+    }
+
+    function goHome() {
+      document.querySelectorAll("section").forEach(s => s.classList.add("hidden"));
+      document.getElementById("home").classList.remove("hidden");
+      renderGroups();
+    }
+
+    function resetCompetition() {
+      if (!confirm("هل تريد إعادة المسابقة وحذف النتائج؟")) return;
+      groups = freshGroups();
+      save();
+      renderAdmin();
+      renderGroups();
+    }
+
+    setInterval(() => {
+      if (!document.getElementById("adminPanel").classList.contains("hidden")) renderAdmin();
+    }, 1000);
+
+    renderGroups();
+  </script></body>
+</html>
